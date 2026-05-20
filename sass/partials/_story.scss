@@ -1,0 +1,16 @@
+// SECTION HISTOIRE
+
+// Apparition au chargement (définie dans _keyframes.scss)
+.story {
+    animation: fadeInUp 2s ease forwards;
+    opacity: 0;
+}
+
+// Rotation des éléments décoratifs ::before et ::after
+// (les pseudo-éléments sont stylisés dans le thème parent, animés ici)
+.story::before,
+.story::after,
+.story h2::after,
+.story__article::after {
+    animation: rotate 4s linear infinite;
+}

@@ -1,0 +1,49 @@
+// === SECTION LIEU ===
+
+#place {
+    position: relative;
+    overflow: hidden;
+    min-height: 699px;
+    background-image: url("assets/images/Studio_Koukaki-image_place.png");
+    background-size: cover;
+    background-position: center;
+}
+
+// === NUAGES ===
+
+.place__cloud {
+    position: absolute;
+    top: 20px;
+    will-change: transform;
+}
+
+.place__cloud--big {
+    top: 10%;
+    right: 5%;
+    width: 300px;
+    filter: blur(20px);
+}
+
+.place__cloud--little {
+    top: 30%;
+    right: 20%;
+    width: 140px;
+    filter: blur(10px);
+}
+
+.place__content {
+    position: absolute;
+    top: 50%;
+    left: 15%;
+    transform: translateY(-50%);
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.place__title {
+    background-image: url("../foce/assets/images/orange_place_bg.png");
+    background-position: left center !important;
+    text-align: left !important;
+}

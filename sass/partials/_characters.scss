@@ -1,0 +1,34 @@
+// SECTION LES PERSONNAGES
+
+#characters h3 {
+    margin-right: 45%;
+    background-image: url("assets/images/orange_characters_bg.png");
+}
+
+// CARROUSEL SWIPER
+// Les classes .swiper et .swiper-slide sont imposées par la librairie Swiper.js
+
+.swiper {
+    width: 100%;
+    padding-top: 50px;
+    padding-bottom: 80px;
+}
+
+.swiper-slide {
+    background-position: center;
+    background-size: cover;
+    width: 420px;
+    height: 420px;
+    text-align: center;
+}
+
+.swiper-slide img {
+    display: block;
+    width: 100%;
+}
+
+// BEM : .swiper-slide__name est l'élément "nom du personnage" du bloc slide
+.swiper-slide__name {
+    font-size: 1.3rem;
+    margin-top: -10px;
+}

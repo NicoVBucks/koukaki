@@ -1,0 +1,12 @@
+// ANIMATIONS UTILITAIRES
+// Styles pilotés par JavaScript via IntersectionObserver (animations.js).
+// La classe .visible est ajoutée par JS quand l'élément entre dans le viewport.
+
+h2, h3 {
+    opacity: 0;
+    transition: opacity 0.8s ease;
+
+    &.visible {
+        opacity: 1;
+    }
+}

@@ -1,0 +1,188 @@
+// ===================================================
+// RESPONSIVE — ADAPTATIONS PAR POINTS DE RUPTURE
+// ===================================================
+//
+//  Trois niveaux de rupture :
+//    max-width: 1024px → tablettes paysage
+//    max-width: 768px  → tablettes portrait et mobiles larges
+//    max-width: 480px  → mobiles (iPhone et équivalents)
+
+// -------------------------------------------------------
+// TABLETTE (≤ 1024px)
+// -------------------------------------------------------
+@media (max-width: 1024px) {
+
+    // Oscars : réduire le padding très large prévu pour desktop
+    #oscars {
+        padding: 80px 60px;
+    }
+
+    #oscars .oscars__text {
+        font-size: 24px;
+    }
+
+    // Studio : réduire le div central qui est à 66% sur desktop
+    #studio > div {
+        width: 90%;
+    }
+}
+
+// -------------------------------------------------------
+// TABLETTE PORTRAIT ET MOBILE LARGE (≤ 768px)
+// -------------------------------------------------------
+@media (max-width: 768px) {
+
+    // MENU PLEIN ÉCRAN
+    // Police réduite + gap resserré pour que le footer-burger
+    // reste visible sans chevaucher les liens
+    .nav-menu {
+        gap: 0.25rem;
+    }
+
+    .nav-menu a {
+        font-size: 28px;
+    }
+
+    .menu-logo img {
+        max-height: 150px;
+    }
+
+    .footer-burger {
+        display: none;
+    }
+
+    // NAVBAR
+    // Le titre centré (position: absolute) chevauche le burger
+    // → réduire la police + rapprocher le burger du bord droit
+    .site-title-header {
+        font-size: 1em;
+    }
+
+    #masthead .menu-toggle {
+        margin: 0 20px 0 auto;
+    }
+
+    // PERSONNAGES
+    // Le margin-right: 45% rétrécit le h3 et décale l'image de fond
+    // → passer en pleine largeur centrée sur mobile
+    #characters h3 {
+        margin-right: 0;
+        text-align: center;
+        background-size: contain;
+        background-position: center;
+    }
+
+    // SWIPER
+    // Réduire les slides pour en afficher 2 + amorce d'une 3e,
+    // ce qui signale visuellement que le module est interactif
+    .swiper-slide {
+        width: 220px;
+        height: 220px;
+    }
+
+    // STUDIO KOUKAKI
+    // Le h2 en 4.4rem s'affiche sur 2 lignes et sort du blob violet →
+    // réduire la police et forcer une seule ligne
+    // Les pseudo-éléments fleurs sont masqués : trop encombrants sur mobile
+    #studio {
+        margin-top: 2em;
+    }
+
+    #studio h2 {
+        font-size: 2.2rem;
+        white-space: nowrap;
+    }
+
+    #studio h2::before,
+    #studio h2::after {
+        display: none;
+    }
+
+    // Le div des paragraphes est à 66% sur desktop → pleine largeur
+    #studio > div {
+        width: 100%;
+        flex-direction: column;
+        gap: 1rem;
+        padding: 0 1.5rem;
+    }
+
+    #studio > div p {
+        width: 100%;
+    }
+
+    // OSCARS
+    // padding: 200px écrase tout le contenu sur mobile
+    // → empiler verticalement, réduire le padding et la police
+    #oscars {
+        flex-direction: column;
+        align-items: center;
+        padding: 60px 30px;
+        gap: 2rem;
+    }
+
+    #oscars .oscars__text {
+        font-size: 20px;
+        padding: 0.8em 1.2em;
+    }
+
+    // L'image des Oscars disparaît sur mobile à cause du padding écrasant
+    // → largeur fixe pour la rétablir
+    #oscars img {
+        width: auto;
+        max-width: 240px;
+    }
+}
+
+// -------------------------------------------------------
+// MOBILE (≤ 480px)
+// -------------------------------------------------------
+@media (max-width: 480px) {
+
+    // NAVBAR : titre encore plus réduit sur iPhone
+    // max-width + ellipsis en dernier recours si le titre déborde quand même
+    .site-title-header {
+        font-size: 0.9em;
+        max-width: calc(100% - 140px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    // SWIPER : encore plus petit sur iPhone (165px → 2 slides + amorce)
+    .swiper-slide {
+        width: 165px;
+        height: 165px;
+    }
+
+    // STUDIO : encore moins de marge sur petit écran
+    #studio h2 {
+        font-size: 1.9rem;
+    }
+
+    // OSCARS : réduire encore davantage sur petit écran
+    #oscars {
+        padding: 40px 20px;
+    }
+
+    #oscars .oscars__text {
+        font-size: 16px;
+        padding: 0.6em 1em;
+    }
+
+    #oscars img {
+        max-width: 200px;
+    }
+
+    // MENU PLEIN ÉCRAN mobile
+    .nav-menu {
+        gap: 0;
+    }
+
+    .nav-menu a {
+        font-size: 22px;
+    }
+
+    .menu-logo img {
+        max-height: 120px;
+    }
+}

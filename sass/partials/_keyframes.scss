@@ -1,0 +1,37 @@
+// KEYFRAMES
+// Ce fichier ne contient que les définitions @keyframes.
+// Les styles d'animation (opacity, transition) sont dans _animations.scss.
+
+// Apparitions au chargement de page
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+// Rotation continue (fleurs décoratives)
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+// Flottement du logo hero — requiert un positionnement translate(-50%, -50%)
+@keyframes float {
+    0%,  100% { transform: translate(-50%, -50%); }
+    50%        { transform: translate(-50%, calc(-50% - 20px)); }
+}
+
+// Flottement des personnages du menu — translation verticale simple
+@keyframes floatSimple {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-15px); }
+}

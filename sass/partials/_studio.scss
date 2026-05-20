@@ -1,0 +1,14 @@
+// SECTION STUDIO KOUKAKI
+
+// Apparition au chargement (définie dans _keyframes.scss)
+#studio {
+    animation: fadeInRight 2s ease forwards;
+    opacity: 0;
+}
+
+// Rotation des éléments décoratifs ::before et ::after
+// (les pseudo-éléments sont stylisés dans le thème parent, animés ici)
+#studio h2::before,
+#studio h2::after {
+    animation: rotate 4s linear infinite;
+}

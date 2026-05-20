@@ -1,0 +1,593 @@
+@charset "UTF-8";
+/*!
+Theme Name: Fleurs d'orangers et chats errants - Oscars Short
+Theme URI: 
+Description: Thème enfant à l'occasion de la nomination aux Oscars Shorts
+Author: Studio Koukaki
+Template: foce
+Version: 0.1
+*/
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes float {
+  0% {
+    transform: translate(-50%, -50%);
+  }
+  50% {
+    transform: translate(-50%, calc(-50% - 20px));
+  }
+  100% {
+    transform: translate(-50%, -50%);
+  }
+}
+@keyframes floatSimple {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+h2, h3 {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+h2.visible, h3.visible {
+  opacity: 1;
+}
+
+.banner {
+  position: relative;
+  width: 100%;
+  height: 806px;
+  max-width: 1440px;
+  margin: 0 auto;
+  overflow: hidden;
+  animation: fadeInDown 2s ease forwards;
+  opacity: 0;
+}
+.banner video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+.banner__logo {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: 50% !important;
+  margin: 0 !important;
+  z-index: 1;
+  animation: float 3s ease-in-out infinite;
+}
+
+.story {
+  animation: fadeInUp 2s ease forwards;
+  opacity: 0;
+}
+
+.story::before,
+.story::after,
+.story h2::after,
+.story__article::after {
+  animation: rotate 4s linear infinite;
+}
+
+#characters h3 {
+  margin-right: 45%;
+  background-image: url("assets/images/orange_characters_bg.png");
+}
+
+.swiper {
+  width: 100%;
+  padding-top: 50px;
+  padding-bottom: 80px;
+}
+
+.swiper-slide {
+  background-position: center;
+  background-size: cover;
+  width: 420px;
+  height: 420px;
+  text-align: center;
+}
+
+.swiper-slide img {
+  display: block;
+  width: 100%;
+}
+
+.swiper-slide__name {
+  font-size: 1.3rem;
+  margin-top: -10px;
+}
+
+#oscars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 200px;
+  animation: fadeInUp 1s ease forwards;
+  animation-delay: 0.3s;
+  opacity: 0;
+}
+#oscars .oscars__text {
+  color: white;
+  font-size: 32px;
+  font-family: "Quicksand", sans-serif;
+  font-weight: bold;
+  text-align: left;
+  padding: 1em 2em;
+  margin: 0;
+  position: relative;
+}
+#oscars .oscars__text::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ff5c00;
+  filter: blur(30px);
+  z-index: -1;
+  border-radius: 50%;
+}
+#oscars img {
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+#studio {
+  animation: fadeInRight 2s ease forwards;
+  opacity: 0;
+}
+
+#studio h2::before,
+#studio h2::after {
+  animation: rotate 4s linear infinite;
+}
+
+#place {
+  position: relative;
+  overflow: hidden;
+  min-height: 699px;
+  background-image: url("assets/images/Studio_Koukaki-image_place.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.place__cloud {
+  position: absolute;
+  top: 20px;
+  will-change: transform;
+}
+
+.place__cloud--big {
+  top: 10%;
+  right: 5%;
+  width: 300px;
+  filter: blur(20px);
+}
+
+.place__cloud--little {
+  top: 30%;
+  right: 20%;
+  width: 140px;
+  filter: blur(10px);
+}
+
+.place__content {
+  position: absolute;
+  top: 50%;
+  left: 15%;
+  transform: translateY(-50%);
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.place__title {
+  background-image: url("../foce/assets/images/orange_place_bg.png");
+  background-position: left center !important;
+  text-align: left !important;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10002;
+}
+
+.admin-bar .site-header {
+  top: 32px;
+}
+
+.admin-bar .nav-menu {
+  top: 112px;
+  height: calc(100vh - 112px);
+}
+
+@media screen and (max-width: 600px) {
+  .admin-bar .site-header {
+    top: 46px;
+  }
+  .admin-bar .nav-menu {
+    top: 126px;
+    height: calc(100vh - 126px);
+  }
+}
+.main-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 80px;
+  padding: 0 20px;
+}
+
+#masthead .menu-toggle {
+  margin: 0 70px 0 auto;
+}
+
+.menu-toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 10px;
+  position: relative;
+}
+.menu-toggle .line {
+  display: block;
+  width: 30px;
+  height: 2px;
+  background-color: #404040;
+  border-radius: 2px;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  transform-origin: center center;
+  position: relative;
+}
+
+.menu-toggle.is-open .line:nth-child(1) {
+  transform: translateY(11px) rotate(45deg);
+}
+
+.menu-toggle.is-open .line:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.is-open .line:nth-child(3) {
+  transform: translateY(-11px) rotate(-45deg);
+}
+
+.site-title-header {
+  font-family: "Quicksand", sans-serif;
+  font-size: 1.5em;
+  font-weight: bold;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.nav-menu li {
+  line-height: 1;
+}
+
+.menu-ouvert {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.nav-menu {
+  position: fixed;
+  top: 80px;
+  left: 0;
+  width: 100%;
+  height: calc(100vh - 80px);
+  background-color: #FFF5E9;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+  z-index: 10001;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.nav-menu a {
+  font-family: "Roboto Mono", monospace;
+  font-size: 40px;
+  line-height: 1;
+  color: #000000;
+  text-decoration: none;
+}
+.nav-menu a:hover {
+  color: #000000;
+  text-shadow: 0px 0px 14px #FF5C00;
+}
+
+.nav-menu.is-open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.main-navigation.toggled .nav-menu.is-open {
+  display: flex;
+}
+
+.nav-menu .site-title {
+  display: none;
+}
+
+.menu-logo {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 0;
+  margin-top: -40px;
+}
+
+.menu-logo img {
+  max-height: 200px;
+  width: auto;
+  max-width: 50%;
+  display: block;
+}
+
+.footer-burger {
+  position: absolute;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.burger-menu-footer-link {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.burger-menu-footer-link a {
+  font-family: "Roboto Mono", monospace;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  color: #000000;
+  text-decoration: none;
+}
+
+.images-menu img {
+  position: absolute;
+}
+
+.orchidee {
+  top: 5em;
+  left: 0;
+}
+
+.fleur {
+  top: 33em;
+  left: 17em;
+  animation: rotate 4s linear infinite;
+}
+
+.images-menu img.fleur {
+  width: 5%;
+  height: auto;
+}
+
+.marguerite {
+  top: 9em;
+  right: 16em;
+  animation: rotate 5s linear infinite;
+}
+
+.images-menu img.marguerite {
+  width: 13%;
+  height: auto;
+}
+
+.hibiscus {
+  right: 0;
+  bottom: -2em;
+}
+
+.fleurMauve {
+  right: 0;
+  top: 28em;
+}
+
+.chat-mauve {
+  top: 14em;
+  left: 20em;
+  animation: floatSimple 8s 3s infinite ease-in-out;
+}
+
+.images-menu img.chat-mauve {
+  width: 10%;
+  height: auto;
+}
+
+.chat-orange {
+  top: 50em;
+  left: 6em;
+  animation: floatSimple 10s 2s infinite ease-in-out;
+}
+
+.images-menu img.chat-orange {
+  width: 8%;
+  height: auto;
+}
+
+.chat-gris {
+  top: 32em;
+  right: 23em;
+  animation: floatSimple 12s 4s infinite ease-in-out;
+}
+
+.images-menu img.chat-gris {
+  width: 8%;
+  height: auto;
+}
+
+@media (max-width: 1024px) {
+  #oscars {
+    padding: 80px 60px;
+  }
+  #oscars .oscars__text {
+    font-size: 24px;
+  }
+  #studio > div {
+    width: 90%;
+  }
+}
+@media (max-width: 768px) {
+  .nav-menu {
+    gap: 0.25rem;
+  }
+  .nav-menu a {
+    font-size: 28px;
+  }
+  .menu-logo img {
+    max-height: 150px;
+  }
+  .footer-burger {
+    display: none;
+  }
+  .site-title-header {
+    font-size: 1em;
+  }
+  #masthead .menu-toggle {
+    margin: 0 20px 0 auto;
+  }
+  #characters h3 {
+    margin-right: 0;
+    text-align: center;
+    background-size: contain;
+    background-position: center;
+  }
+  .swiper-slide {
+    width: 220px;
+    height: 220px;
+  }
+  #studio {
+    margin-top: 2em;
+  }
+  #studio h2 {
+    font-size: 2.2rem;
+    white-space: nowrap;
+  }
+  #studio h2::before,
+  #studio h2::after {
+    display: none;
+  }
+  #studio > div {
+    width: 100%;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0 1.5rem;
+  }
+  #studio > div p {
+    width: 100%;
+  }
+  #oscars {
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 30px;
+    gap: 2rem;
+  }
+  #oscars .oscars__text {
+    font-size: 20px;
+    padding: 0.8em 1.2em;
+  }
+  #oscars img {
+    width: auto;
+    max-width: 240px;
+  }
+}
+@media (max-width: 480px) {
+  .nav-menu {
+    gap: 0;
+  }
+  .nav-menu a {
+    font-size: 22px;
+  }
+  .menu-logo img {
+    max-height: 120px;
+  }
+  .site-title-header {
+    font-size: 0.9em;
+    max-width: calc(100% - 140px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .swiper-slide {
+    width: 165px;
+    height: 165px;
+  }
+  #studio h2 {
+    font-size: 1.9rem;
+  }
+  #oscars {
+    padding: 40px 20px;
+  }
+  #oscars .oscars__text {
+    font-size: 16px;
+    padding: 0.6em 1em;
+  }
+  #oscars img {
+    max-width: 200px;
+  }
+}/*# sourceMappingURL=style.css.map */

@@ -1,0 +1,260 @@
+// BOUTON BURGER
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10002;
+}
+
+.admin-bar .site-header {
+    top: 32px;
+}
+
+.admin-bar .nav-menu {
+    top: 112px; // 32px admin bar + 80px header
+    height: calc(100vh - 112px);
+}
+
+@media screen and (max-width: 600px) {
+    .admin-bar .site-header {
+        top: 46px;
+    }
+
+    .admin-bar .nav-menu {
+        top: 126px; // 46px admin bar + 80px header
+        height: calc(100vh - 126px);
+    }
+}
+
+.main-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: 80px;
+    padding: 0 20px;
+}
+
+#masthead .menu-toggle {
+    margin: 0 70px 0 auto;
+}
+
+.menu-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 10px;
+    position: relative;
+
+    .line {
+        display: block;
+        width: 30px;
+        height: 2px;
+        background-color: #404040;
+        border-radius: 2px;
+        transition: transform 0.4s ease, opacity 0.4s ease;
+        transform-origin: center center;
+        position: relative;
+    }
+}
+
+.menu-toggle.is-open .line:nth-child(1) {
+    transform: translateY(11px) rotate(45deg);
+}
+
+.menu-toggle.is-open .line:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.is-open .line:nth-child(3) {
+    transform: translateY(-11px) rotate(-45deg);
+}
+
+.site-title-header {
+    font-family: "Quicksand", sans-serif;
+    font-size: 1.5em;
+    font-weight: bold;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+// NAV MENU PLEIN ECRAN
+
+.nav-menu li {
+    line-height: 1;
+}
+
+// Retire le div décoratif du flux flex — les images enfants sont toutes en position absolute
+.menu-ouvert {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.nav-menu {
+    position: fixed;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 80px);
+    background-color: #FFF5E9;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+    z-index: 10001;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+
+    a {
+        font-family: 'Roboto Mono', monospace;
+        font-size: 40px;
+        line-height: 1;
+        color: #000000;
+        text-decoration: none;
+
+        &:hover {
+            color: #000000;
+            text-shadow: 0px 0px 14px #FF5C00;
+        }
+    }
+}
+
+.nav-menu.is-open {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.main-navigation.toggled .nav-menu.is-open {
+    display: flex;
+}
+
+.nav-menu .site-title {
+    display: none;
+}
+
+.menu-logo {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 0;
+    margin-top: -40px;
+}
+
+.menu-logo img {
+    max-height: 200px;
+    width: auto;
+    max-width: 50%;
+    display: block;
+}
+
+// FOOTER DU MENU BURGER
+
+.footer-burger {
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.burger-menu-footer-link {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    a {
+        font-family: 'Roboto Mono', monospace;
+        font-size: 14px;
+        letter-spacing: 0.12em;
+        color: #000000;
+        text-decoration: none;
+    }
+}
+
+// ANIMATIONS IMAGES
+
+.images-menu img {
+    position: absolute;
+}
+
+.orchidee {
+    top: 5em;
+    left: 0;
+}
+
+.fleur {
+    top: 33em;
+    left: 17em;
+    animation: rotate 4s linear infinite;
+}
+
+.images-menu img.fleur {
+    width: 5%;
+    height: auto;
+}
+
+.marguerite {
+    top: 9em;
+    right: 16em;
+    animation: rotate 5s linear infinite;
+}
+
+.images-menu img.marguerite {
+    width: 13%;
+    height: auto;
+}
+
+.hibiscus {
+    right: 0;
+    bottom: -2em;
+}
+
+.fleurMauve {
+    right: 0;
+    top: 28em;
+}
+
+.chat-mauve {
+    top: 14em;
+    left: 20em;
+    animation: floatSimple 8s 3s infinite ease-in-out;
+}
+
+.images-menu img.chat-mauve {
+    width: 10%;
+    height: auto;
+}
+
+.chat-orange {
+    top: 50em;
+    left: 6em;
+    animation: floatSimple 10s 2s infinite ease-in-out;
+}
+
+.images-menu img.chat-orange {
+    width: 8%;
+    height: auto;
+}
+
+.chat-gris {
+    top: 32em;
+    right: 23em;
+    animation: floatSimple 12s 4s infinite ease-in-out;
+}
+
+.images-menu img.chat-gris {
+    width: 8%;
+    height: auto;
+}

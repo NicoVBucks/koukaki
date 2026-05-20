@@ -1,0 +1,36 @@
+// SECTION BANNER (hero vidéo)
+
+.banner {
+    position: relative;
+    width: 100%;
+    height: 806px;
+    max-width: 1440px;
+    margin: 0 auto;
+    overflow: hidden;
+    animation: fadeInDown 2s ease forwards;
+    opacity: 0;
+
+    // Vidéo de fond en plein écran dans le banner
+    video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+    }
+
+    // Logo centré flottant (animation float définie dans _keyframes.scss)
+    // !important nécessaire pour surcharger les styles inline du thème parent
+    &__logo {
+        position: absolute !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        width: 50% !important;
+        margin: 0 !important;
+        z-index: 1;
+        animation: float 3s ease-in-out infinite;
+    }
+}
